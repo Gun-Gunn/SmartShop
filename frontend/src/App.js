@@ -67,11 +67,11 @@ function LoginPage({ onLogin, setPage }) {
 
   const handleSubmit = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
-      });
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form)
+    });
       const data = await res.json();
       if (data.token) {
         onLogin(data.user, data.token);
@@ -103,11 +103,11 @@ function RegisterPage({ setPage }) {
 
   const handleSubmit = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
-      });
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form)
+    });
       const data = await res.json();
       setMessage(data.message);
       if (res.ok) setTimeout(() => setPage('login'), 1500);
@@ -138,7 +138,7 @@ function ProductsPage({ token }) {
   const [message, setMessage] = useState('');
 
   React.useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch(`${process.env.REACT_APP_API_URL}/api/products`)
       .then(res => res.json())
       .then(data => setProducts(data))
       .catch(err => console.log(err));
@@ -146,7 +146,7 @@ function ProductsPage({ token }) {
 
   const addProduct = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products', {
+      const res = fetch(`${process.env.REACT_APP_API_URL}/api/products`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
